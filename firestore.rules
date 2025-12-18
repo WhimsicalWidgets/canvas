@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /blocks/{blockId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.keys().hasAll(['order', 'isDeleted', 'currentVersionId', 'createdAt', 'createdBy', 'versions'])
+        && request.resource.data.isDeleted == false;
+      allow update: if request.auth != null
+        && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentVersionId', 'versions', 'isDeleted', 'order']));
+      allow delete: if false;
+    }
+  }
+}

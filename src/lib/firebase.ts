@@ -1,5 +1,6 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
+import { getFirestore } from 'firebase/firestore'
 
 export const FIREBASE_CONFIG = getFirebaseClientConfig()
 
@@ -26,5 +27,6 @@ export function base64Decode(toDecode: string | undefined) {
 
 const app = initializeApp(FIREBASE_CONFIG)
 const auth = getAuth(app)
+const db = getFirestore(app)
 
-export { auth }
+export { auth, db }
