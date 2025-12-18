@@ -1,5 +1,5 @@
 import { CssBaseline, ThemeProvider } from '@mui/material'
-import Profile from './components/Profile'
+import { LivingPage } from './components/LivingPage'
 import { theme } from './theme'
 
 export function App() {
@@ -7,7 +7,7 @@ export function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <div data-testid='app-root'>
-        <Profile />
+        <LivingPage />
       </div>
     </ThemeProvider>
   )
